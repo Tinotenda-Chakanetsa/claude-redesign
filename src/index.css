@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Bunchly design tokens — "Bunchly Daybreak" palette.
+   Logo-inspired HRIS colour palette for a calm, modern SaaS interface.
+   Action Blue (#2F6EDB) is used for primary actions so white button text
+   stays readable; the lighter Bunchly Blue (#5F93EB) is reserved for the
+   brand band on detail pages, charts, icons and highlights. The yellow
+   accent (#FCCB0D) is used sparingly — birthdays, new hires, warnings,
+   important callouts. Components never hard-code colours; everything
+   flows through these HSL variables.
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Page + cards */
+    --background: 220 50% 98%;             /* Mist BG  #F6F8FC */
+    --foreground: 214 30% 21%;             /* Ink Slate #253345 */
+    --card: 0 0% 100%;                     /* Cloud Card #FFFFFF */
+    --card-foreground: 214 30% 21%;
+
+    /* Brand */
+    --primary: 218 70% 52%;                /* Action Blue #2F6EDB */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 212 100% 97%;          /* Surface-soft #EEF6FF */
+    --primary-brand: 218 78% 65%;          /* Bunchly Blue #5F93EB */
+    --primary-band: 218 78% 65%;           /* Header band uses brand blue */
+    --primary-band-foreground: 0 0% 100%;
+
+    /* Accent — yellow, used sparingly */
+    --accent: 48 98% 52%;                  /* Bunchly Yellow #FCCB0D */
+    --accent-foreground: 214 30% 21%;      /* Yellow needs dark text */
+    --accent-soft: 49 100% 87%;            /* #FFF3BF */
+
+    /* Neutrals */
+    --muted: 213 60% 95%;                  /* hover / table zebra */
+    --muted-foreground: 215 16% 47%;       /* Text muted #64748B */
+    --subtle: 220 50% 98%;                 /* very pale alternate */
+    --border: 214 65% 91%;                 /* #D9E6F7 */
+    --input: 214 50% 87%;
+    --ring: 218 70% 52%;
+
+    /* Sidebar */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 214 30% 26%;
+    --sidebar-border: 214 65% 91%;
+
+    /* Status */
+    --success: 142 76% 36%;                /* #16A34A */
+    --warning: 48 98% 52%;                 /* uses Bunchly Yellow */
+    --danger: 0 72% 51%;                   /* #DC2626 */
+    --info: 218 78% 65%;                   /* uses Bunchly Blue */
+
+    /* Chart palette (donuts, bars) */
+    --chart-1: 218 70% 52%;                /* Action Blue */
+    --chart-2: 48 98% 52%;                 /* Bunchly Yellow */
+    --chart-3: 218 78% 65%;                /* Bunchly Blue */
+    --chart-4: 142 76% 36%;                /* Success green */
+    --chart-5: 262 70% 58%;                /* Violet for contrast */
+    --chart-6: 213 78% 84%;                /* Soft Sky */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%;             /* #0F172A */
+    --foreground: 214 100% 96%;            /* #EAF3FF */
+    --card: 216 41% 15%;                   /* #162234 */
+    --card-foreground: 214 100% 96%;
+
+    --primary: 216 80% 71%;                /* #78A7F0 */
+    --primary-foreground: 222 47% 11%;
+    --primary-soft: 218 47% 26%;           /* #243B63 */
+    --primary-brand: 218 78% 65%;
+    --primary-band: 218 47% 26%;
+    --primary-band-foreground: 214 100% 96%;
+
+    --accent: 48 98% 52%;
+    --accent-foreground: 222 47% 11%;
+    --accent-soft: 48 76% 13%;             /* #3A3008 */
+
+    --muted: 216 40% 20%;
+    --muted-foreground: 215 26% 73%;       /* #A8B7CC */
+    --subtle: 216 41% 17%;
+    --border: 213 31% 26%;                 /* #2E4158 */
+    --input: 213 31% 26%;
+    --ring: 216 80% 71%;
+
+    --sidebar: 216 41% 14%;
+    --sidebar-foreground: 215 26% 80%;
+    --sidebar-border: 213 31% 26%;
+
+    --success: 142 60% 50%;
+    --warning: 48 98% 58%;
+    --danger: 0 72% 62%;
+    --info: 218 78% 70%;
+
+    --chart-1: 216 80% 71%;
+    --chart-2: 48 98% 58%;
+    --chart-3: 218 78% 70%;
+    --chart-4: 142 60% 55%;
+    --chart-5: 262 70% 68%;
+    --chart-6: 213 78% 75%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .bg-primary-soft {
+    background-color: hsl(var(--primary-soft));
+  }
+  .text-primary-soft-foreground {
+    color: hsl(var(--primary));
+  }
+  .bg-subtle {
+    background-color: hsl(var(--subtle));
+  }
+  .bg-accent-soft {
+    background-color: hsl(var(--accent-soft));
+  }
+}

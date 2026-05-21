@@ -1,0 +1,1 @@
+const r={active:"success",probation:"info",on_leave:"warning",suspended:"warning",notice:"warning",terminated:"danger",resigned:"danger",retired:"neutral",archived:"neutral"};function t(e){return r[e]??"neutral"}function a(e){if(!e)return"—";const n=e.replace(/_/g," ");return n.charAt(0).toUpperCase()+n.slice(1)}export{a as h,t as s};

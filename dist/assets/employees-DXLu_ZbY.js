@@ -1,0 +1,1 @@
+import{n as a}from"./index-D6czJ2ia.js";const n={async list(e){const{data:t}=await a.get("/employees/",{params:e});return t},async get(e){const{data:t}=await a.get(`/employees/${e}/`);return t},async me(){const{data:e}=await a.get("/employees/me/");return e}};export{n as e};
